@@ -10,8 +10,8 @@ assert.strictEqual(median([10, 20]), 15);
 // empty array throws
 assert.throws(() => median([]), /empty array/);
 
-// NaN in sort comparator: demonstrates current (broken) behavior where NaN doesn't propagate
-// median([5, NaN, 1]) sorts to [1, NaN, 5] with NaN in middle, returns NaN + 5 / 2 = NaN
+// NaN in sort comparator: when comparator returns NaN (treated as 0 by sort), order is unchanged
+// median([5, NaN, 1]) stays as [5, NaN, 1], returns sorted[1] = NaN
 const resultWithNaN = median([5, NaN, 1]);
 assert(Number.isNaN(resultWithNaN), 'NaN input produces NaN output');
 

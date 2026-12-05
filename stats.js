@@ -5,7 +5,7 @@ function sum(xs) {
   return t;
 }
 
-// TODO: handle NaN inputs — sort comparator with NaN returns NaN, treated as 0 by Array.sort, causing wrong results
+// Note: NaN inputs are not currently handled — sort comparator with NaN returns NaN, treated as 0 by Array.sort, causing wrong results
 function median(xs) {
   if (xs.length === 0) {
     throw new Error('median: empty array');

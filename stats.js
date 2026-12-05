@@ -5,8 +5,11 @@ function sum(xs) {
   return t;
 }
 
-// TODO: handle NaN inputs
+// TODO: handle NaN inputs — sort comparator with NaN returns NaN, treated as 0 by Array.sort, causing wrong results
 function median(xs) {
+  if (xs.length === 0) {
+    throw new Error('median: empty array');
+  }
   const sorted = [...xs].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   if (sorted.length % 2 === 0) {

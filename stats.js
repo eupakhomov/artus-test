@@ -5,4 +5,9 @@ function sum(xs) {
   return t;
 }
 
-module.exports = { sum };
+// TODO: consider a streaming mean
+function mean(xs) {
+  return sum(xs) / xs.length;
+}
+
+module.exports = { sum, mean };

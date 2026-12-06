@@ -5,4 +5,19 @@ function sum(xs) {
   return t;
 }
 
-module.exports = { sum };
+function range(values) {
+  if (values.length === 0) throw new Error('range: empty array');
+  return Math.max(...values) - Math.min(...values);
+}
+
+function variance(values) {
+  if (values.length === 0) throw new Error('variance: empty array');
+  const mean = sum(values) / values.length;
+  return sum(values.map((x) => (x - mean) ** 2)) / values.length;
+}
+
+function stddev(values) {
+  return Math.sqrt(variance(values));
+}
+
+module.exports = { sum, range, variance, stddev };

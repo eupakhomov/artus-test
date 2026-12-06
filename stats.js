@@ -10,4 +10,10 @@ function range(values) {
   return Math.max(...values) - Math.min(...values);
 }
 
-module.exports = { sum, range };
+function variance(values) {
+  if (values.length === 0) throw new Error('variance: empty array');
+  const mean = sum(values) / values.length;
+  return sum(values.map((x) => (x - mean) ** 2)) / values.length;
+}
+
+module.exports = { sum, range, variance };

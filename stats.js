@@ -5,8 +5,8 @@ function sum(xs) {
   return t;
 }
 
-// TODO: decide how NaN values are handled
 function median(xs) {
+  if (xs.some(Number.isNaN)) return NaN;
   const sorted = [...xs].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   if (sorted.length % 2 === 0) {

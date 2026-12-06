@@ -5,4 +5,9 @@ function sum(xs) {
   return t;
 }
 
-module.exports = { sum };
+function range(values) {
+  if (values.length === 0) throw new Error('range: empty array');
+  return Math.max(...values) - Math.min(...values);
+}
+
+module.exports = { sum, range };

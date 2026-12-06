@@ -16,4 +16,8 @@ function variance(values) {
   return sum(values.map((x) => (x - mean) ** 2)) / values.length;
 }
 
-module.exports = { sum, range, variance };
+function stddev(values) {
+  return Math.sqrt(variance(values));
+}
+
+module.exports = { sum, range, variance, stddev };

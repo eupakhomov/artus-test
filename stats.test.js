@@ -1,8 +1,10 @@
 const assert = require('assert');
-const { sum, range, variance } = require('./stats');
+const { sum, range, variance, stddev } = require('./stats');
 assert.strictEqual(sum([1, 2, 3]), 6);
 assert.strictEqual(range([1, 2, 3]), 2);
 assert.throws(() => range([]));
 assert.strictEqual(variance([1, 2, 3]), 2 / 3);
 assert.throws(() => variance([]));
+assert.strictEqual(stddev([1, 2, 3]), Math.sqrt(2 / 3));
+assert.throws(() => stddev([]));
 console.log('ok');
